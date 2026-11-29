@@ -1,0 +1,24 @@
+1. Sistemas Numéricos Convertir los siguientes valores a binario para interpretarlos como enteros (con signo) de 8 bits, realizar las operaciones indicadas e indicar los fl ags C V Z N P.
+a) A = 4B (16) , B = 6E (16) → A + B 
+b) A = 97 (16) , B = 45 (16) → A - B 
+c) Interpretados como enteros sin signo, ¿alguna cuenta se fué de rango?¿Cuál?
+
+a)
+A = 01001011  B = 01101110  A + B 
+
+
+  01001011    75
++ 01101110   110
+  10111001   C=0 V=1 Z=0 N=1 P=1
+
+b)
+A = 10010111  B = 01000101  A - B  saco el complemento a la base de B y queda 10111010 + 1 queda 10111011
+
+  10010111     A = 227    B = 187   A + B = 414
++ 10111011
+1 01010010   C=1 V=1 Z=0 N=0 P=1
+
+c) a) 75+110=185 no se fue de rango
+  b) A + B = 414 se fue de rango
+
+ 

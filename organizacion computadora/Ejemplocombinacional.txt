@@ -1,0 +1,23 @@
+Tenemos 4 entradas A, B, C y D y la salida F, obtener el valor de la salida F cuando la entrada es múltiplo de 3 la salida da 1 y cuando no es 0, obtener la salida F(A,B,C,D) simplificando si es posible-
+
+
+A B C D F
+0 0 0 0 1     noAnoBnoCnoD
+0 0 0 1 0
+0 0 1 0 0
+0 0 1 1 1     noAnoBCD
+0 1 0 0 0
+0 1 0 1 0
+0 1 1 0 1     noABCnoD
+0 1 1 1 0
+1 0 0 0 0
+1 0 0 1 1     AnoBnoCD
+1 0 1 0 0
+1 0 1 1 0
+1 1 0 0 1     ABnoCnoD
+1 1 0 1 0
+1 1 1 0 0
+1 1 1 1 1     ABCD
+
+F(A,B,C,D) = noAnoBnoCnoD + noAnoBCD + noABCnoD + AnoBnoCD + ABnoCnoD + ABCD
+                                                                AB

@@ -1,0 +1,18 @@
+T2) 1) a) 4A + D5  74+213=287
+ 01001010
++11010101
+100011111
+C=1 V=0 N=0 Z=0 P=1
+
+b) 6D - B3   109 - 179 = -70
+	01101101  A
+-   10110011  B
+    01001101  CB(B)	
++ 	01101101  A
+    10111010  A-B3
+C=0 V=1 Z=0 N=1 P=1	
+
+c) Sin signo, ¿cuál se fué de rango?
+1) C=1 => se fué de rango 287 está fuera de [0 a 255]
+2) C=0 la suma final no se fué de rango. 
+   La resta inicial si se fué de rango.

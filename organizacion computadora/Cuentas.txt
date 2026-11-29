@@ -1,0 +1,27 @@
+10000110 01111011 10000100 11100000 entre 128 y 191
+
+CLASE A RED 8 bits o el primer octeto de la izquierda y los 24 bits restantes son Host 0 al 127 
+CLASE B RED 16 bits o estos bits de la izquierda y los 16 bits restantes son Host   del 128 al 191
+CLASE C RED 24 bits o los 3 octetos de la izquierda y los 8 bits restantes son Host del 192 al 223
+Mascaras 
+Clase A 255.0.0.0      /8
+Clase B 255.255.0.0    /16
+Clase C 255.255.255.0  /24
+
+
+205.25.67.0 definir 5 subredes sin utilizar la SR todos 1 o todos 0
+
+205  Clase C Mask 255.255.255.0        ultimo byte 00000000 SR 3 bits del 000 al 111 8 SR
+Mask definida para 8 SR es 255.255.255.224     11100000
+ IP   205.25.67.86        11001101.00011001.01000011.01010110
+Mask  255.255.255.224     11111111.11111111.11111111.11100000
+             AND            205       25       67       64  01000000 SR 2
+
+Quinta SR 101    205.25.67.161      10100001  
+Tercera SR Broadcast  011   01111111  205.25.67.127
+SR que no se usa  110       11000000  205.25.67.192 y Host sin utilizar 32-2 = 30 Host  
+
+
+        
+
+ 

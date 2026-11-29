@@ -1,0 +1,13 @@
+16f
+17740000000 base 8 se pasa a base 2 y queda
+S   EXP          Mantisa
+0 11111111 00000000000000000000000  calculo el exponente 255-127=128
+
++ 1 2^128   3,4...... 10^38
+
+16c
+00000000 base 16 paso a base 2 nos queda
+S   EXP        Mantisa
+0 00000000 00000000000000000000000 pasado a decimal calculo el exponente 0-127 = -127
+
++ 1 2^-127  5,88 10^-39

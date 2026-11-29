@@ -1,0 +1,36 @@
+En las celdas 60(16), 61(16) y 62(16) se encuentran almacenados tres
+números positivos X,Y,Z. Se pide ordenarlos en forma ascendente y
+almacenarlos ordenados a partir de la dirección 70(16).	
+60 --> x
+61 --> y
+62 --> z
+
+ALGORITMO
+< significa menor o igual
+
+1° Comparar x e y
+buscamos que x < y 
+Si x > y los intercambiamos (swap) r1->r5 r2->r1  r5->r2
+
+2° buscamos que y < z
+Si y > z los intercambiamos (swap)
+
+3° comparar nuevamente x con y (repetir paso 1°)
+
+Al terminar esto:
+
+x < y < z
+
+EJEMPLO
+x=9  y=1  z=3
+
+1° x > y (9 > 1) --> swap 
+x = 1 y= 9
+
+2° y > z (9 > 3)--> swap
+y = 3  z = 9
+
+3° x < y (1 < 3)
+
+x < y < z
+1 < 3 < 9

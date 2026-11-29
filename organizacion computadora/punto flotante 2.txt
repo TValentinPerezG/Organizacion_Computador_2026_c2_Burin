@@ -1,0 +1,28 @@
+float a;
+float b;
+int main(){
+	a = -2;
+	b = 3;
+	do{
+	  a = a + 0.01;}
+	while (a < b);
+}
+##############vs.#################
+float a;
+float b;
+int main(){
+	a = -2;
+	b = 3;
+	do{
+	  a = a + 0.01;}
+	while (! a == b);
+}
+
+
+
+Los tipos de datos enteros son exactos. No tienen errores de redondeo cuando se convierten desde enteros decimales a binario de punto fijo.
+Los tipos de datos punto flotante pueden no ser exactos. Cuando se convierten de decimal puede ocurrir que se complete la mantisa y se requieran más bits para mayor precisión. Hay un redondeo con su correspondiente error. El error de redondeo es inherente al cálculo de punto flotante. El error de redondeo es mayor para números más grandes porque el siguiente número está mas separado.
+
+Ver esto en:
+https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+

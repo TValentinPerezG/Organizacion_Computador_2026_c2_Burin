@@ -1,0 +1,67 @@
+El puerto de un dispositivo de E/S está en la dirección CA.
+Si los bits 1 y 3 recibidos son "0", debe enviar un "1" por el bit 7.
+Si los bits 1 y 3 recibidos son "1", debe enviar un "0" por el bit 6.
+En los demás casos debe enviar un "0" por el bit 5 y un "1" por el bit 4.
+En ningún caso debe modificar los bits restantes al escribir en le puerto.
+
+BITS 1 Y 3
+76543210
+00001010 --> 0Ah
+
+	XXXXXXXX
+AND 00001010
+    0000X0X0
+4 soluciones posibles:
+00000000, 00000010, 00001000, 00001010
+ 00           02       08        0A
+ 
+enviar un "0" por el bit 5 y un "1" por el bit 4.
+76543210
+XXXXXXXX
+11011111 enviar un "0" por el bit 5  (DF)
+AND
+76543210
+XXXXXXXX
+00010000 enviar un "1" por el bit 4 (10)
+OR
+ 
+enviar un "0" por el bit 6.
+76543210
+10111111 BF
+AND 
+
+enviar un "1" por el bit 7.
+76543210
+10000000  80
+OR
+ 
+00	11CA  R1 = M[CA]
+02	200A  R0 = 00001010 = 0A
+04	8210  R2 = R1 AND R0 
+06	B218  Si bit 1 y bit 3 en 1 salta a 18 
+08	2000  R0 = 00
+0A	B220  Si bit 1 y bit 3 en 0 salta a 20
+0C	23DF  R3 = DF mácara para poner 0 en bit 5
+0E	8413  R4 = R1 AND R3 pone en 0 el bit 5
+10	2310  R3 = 10 máscara para poner 1 en bit 4
+12	7534  R5 = R4 OR R3 PONE UN 1 EN EL BIT 4
+14	35CA  M[CA]= R5
+16	B027  Salto hasta el final
+18	23BF  R3 = BF Máscara para mandar un 0 por el bit 6  
+1A	8531  R5 = R1 AND R3 Forzar un 0 en bit 6
+1C	35CA  M[CA]= R5 guardar
+1E	B026  Salto hasta el final
+20	2380  R3 = 80 Máscara para mandar un 1 por el bit 7
+22	7531  R5 = R1 OR R3 Mandamos un 1 por el bit 7
+24	35CA  M[CA]= R5 guardar
+26	C000  Salir
+
+
+
+
+Simulador de la máquina de Brookshear:
+https://joeledstrom.github.io/brookshear-emu/
+ 
+Link con la simulación:
+https://joeledstrom.github.io/brookshear-emu/#11CA200A8210B2182000B22023DF84132310753435CAB02723BF853135CAB0272380753135CAC000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FE
+

@@ -1,0 +1,53 @@
+												RI,   PC, RM, RDM
+00	11CA  R1 = M[CA] =05    SUPONGO M[CA] = 05  11CA  02  05   CA 
+02	200A  R0 = 0A                               200A  04  --   --
+04	8210  R2 = R1 AND R0 = 0                    8210  06  --   --           
+06	B218  00 DISTINTO DE 0A
+08	2000  R0 = 00
+0A	B220  00 = 00
+0C	23DF 
+0E	8413 
+10	2310 
+12	7534 
+14	35CA 
+16	B027
+18	23FD 
+1A	8531 
+1C	35CA 
+1E	B027 
+20	2380 	R3 = 80
+22	7531 	R5 = 85
+24	35CA 	M[CA] = 85 
+
+AND							OR
+00000101                 1000 0000
+00001010                 0000 0101
+_________                ________
+00000000				 1000 0101
+el valor de los registros  corresponde al de la primer iteración 
+	 RI	 PC  RM RDM   	 
+00	11CA 02  0A  CA  			 	R1 = M[CA] = 0A    SUPONGO M[CA] = 0A  
+02	200A 04	 --  --		 				R0 = 0A
+04	8210 06	 --  --		 				R2 = 00                   
+06	B218 18  --  --			 				0A = 0A  R0:R2
+08	2000 			
+0A	B220  		
+0C	23DF 		
+0E	8413 		
+10	2310 		
+12	7534 		
+14	35CA 		
+16	B027		
+18	23FD 1A  -- --   							R3 = FD 
+1A	8531 1C  -- --  							R5 = 08
+1C	35CA 1E  08 CA    							M[CA] = 08 
+1E	B027 27	 -- --  							SALTA A 27  se interrumpe 
+20	2380 							R3 = 80
+22	7531 							R5 = 85
+24	35CA 							M[CA] = 85 
+  
+  AND
+1111 1101  FD
+0000 1010  0A
+__________
+0000 1000  08

@@ -1,0 +1,22 @@
+C345231A pasar de PfSp a base 10 y decir que numero es
+
+1er paso pasar el nro a binario
+
+S    EXP         Mantisa
+1 10000110 10001010010001100011010
+
+2do paso tomo el exponente lo paso a decimal y le resto el exceso de 127
+128+4+2 = 134 le resto el exceso de 127 y da 7, por lo tanto el exponente es 7
+
+3er paso lo expreso
+
+-1,10001010010001100011010 x 10^7
+
+4to paso correr la coma según el exponente
+
+-11000101,0010001100011010 x 10^0 
+
+5to paso se pasa a decimal
+
+128+64+5 = -197,1367 en base 10     0,125+0,00781+0,0039+....
+

@@ -1,0 +1,49 @@
+      Código de operación
+AND    8
+OR     7
+XOR    9
+
+	 10100100 = R1
+AND  10001110 = R2
+______________
+     10000100 = R3 = R1 AND R2  8312
+  
+  
+    10100100  = R1
+OR  10001110  = R2
+______________
+    10101110  = R3 = R1 OR R2   7312
+ 
+ 
+ 
+	10100100  = R1
+XOR 10001110  = R2
+ ______________
+    00101010  = R3 = R1 XOR R2   9312
+ 
+ 
+Se lee la dirección AA que tiene un número binario con signo.
+Dererminar si es un número positivo o negativo. 
+Si es positivo poner 0 en la dirección BB. 
+Si es negativo poner 1 en la dirección BB. 
+
+10100110 <-- número
+10000000 <-- sólo importa el signo => and con 10000000
+Según la instrucción B: ¿R2 Es 1000000? si: es negativo, no: es positivo
+
+
+1C 2401 Número 1 en R4 
+1E 2300 Número 0 en R3
+20 11AA Leer y guardar en R1 un número que está en AA (ejemplo: 10100110 <-- número)
+22 2080 Guardamos 1000 0000 = 80h (máscara) en R0
+24 8210	R2 = R1 AND R0
+26 B22C Si R2es igual a R0 salta a la dirección 2C
+28 33BB	Guardar 0 en BB
+2A B02E Saltar a FIN
+2C 34BB Guardar 1 en BB
+2E C000
+ 
+ 
+ 
+ 
+ 

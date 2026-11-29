@@ -1,0 +1,52 @@
+T2-3. Máquina Elemental 
+En las direcciones B0h se encuentran un número. 
+Escribir un programa que comience en la dirección 20h que detecte si los bits 7 y 6 son 1 y 0 respectivamente. 
+En caso afirmativo poner en 1 el bit 2 y en 0 el bit 3 sin modifi car los demás bits. 
+En caso contrario poner un 1 en el bit 4 y un 0 en el bit 5 sin modifi car los demás, almacenar el resultado en la dirección B1h.
+
+MÁSCARAS Y OPERACIONES
+
+DETECCIÓN:
+bits 7 y 6  76543210
+     Mácara 11000000  C0h
+	 operación  AND
+Comprobamos si da 10000000 --> 80h
+	 
+EN CASO CONTRARIO:
+bit 4 en 1
+76543210    
+00010000 --> 10h operación OR
+bit 5 en 0
+11011111 --> DFh operación AND
+
+EN CASO FAVORABLE:
+bit 2 en 1
+76543210    
+00000100 --> 04h operación OR
+bit 3 en 0
+11110111 --> F7h operación AND
+
+
+DETECCIÓN
+20  11B0 LEER DATO Y GUARDAR EN R1 
+22  22C0 MÁSCARA PARA LA AND
+24  2080 MÁSCARA PARA USAR B
+26  8312 AND DE R1 Y R2 EN R3
+28  B334 SI ES UN CASO FAVORABLE SALTA A 34
+
+SI NO
+2A 2410  MÁSCARA PARA OR
+2C 25DF  MÁSCARA PARA AND
+2E 7614  OR PARA PONER 1 EN BIT 4
+30 8765  AND PARA PONER 0 EN BIT 5
+32 B03C  SALTA A GUARDAR Y SALIR
+
+CASO FAVORABLE
+34 2404  MÁSCARA PARA OR
+36 25F7  MÁSCARA PARA AND
+38 7614  OR PARA PONER 1 EN BIT 4
+3A 8765  AND PARA PONER 0 EN BIT 5
+
+GUARDAR Y SALIR
+3C 37B1  GUARDA RESULTADO
+3E C000  SALIR

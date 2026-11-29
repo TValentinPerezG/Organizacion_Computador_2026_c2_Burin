@@ -1,0 +1,32 @@
+Dadas las siguientes configuraciones de empaquetados indicar que número se encuentra almacenado en base 10.
+
+302111222 base 4
+1. Pasarlo a base 16
+2. Ver que tenga digitos a la izquierda y signo en el nible
+   menos significativo
+3. Escribir el número decimal
+
+11 0010 0101 0110 1010
+3    2    5   6     A      <-- EMPAQUETADO
+
++3256 Base 10
+
+19. Realizar las siguientes operaciones en la base indicada y expresar el resultado como la configuración hexadecimal y decimal de un empaquetado (si es posible).
+19A)
+1) hacer la cuenta
+ A327
++FEC6
+_____
+1A1ED
+2) Pasar el resultado a decimal
+1A1ED --> a base 10 --> 106989 en base 10
+3) Lo empaqueto
+   106989C <--- Es el resultado de la cuenta en formato empaquetado.
+   
+4) representar en config:
+ a) decimal--> 17209500 
+ b) hexadecimal--> 106989C
+
+
+
+

@@ -1,0 +1,156 @@
+				###########
+				# IEEE754 #
+				###########
+
+http://puntoflotante.org/formats/fp/
+
+Punto flotante permite escribir números mucho más grandes y mucho más chicos que punto fijo.
+4 digitos decimales ---> 9999 es el más grande
+
+2 exponente 2 mantisa ----> 99 x 10^99
+
+99 x 10^99  >>  9999 
+
+En binario es lo mismo.
+-10110 x 2^11011
+
+EXPONENTE = 11011
+MANTISA = 10110
+
+
+
+
+
+
+Punto flotante simple precisión
+1 SIGNO
+8 EXPONENTE con exceso 127
+23 MANTISA
+TOTAL 32 bits
+
+Punto flotante doble precisión
+1 SIGNO
+11 EXPONENTE con exceso 1023
+52 MANTISA
+TOTAL 64 bits
+
+
+
+
+
+________________________________________
+
+#####################
+# DECIMAL A IEEE754 #
+#####################
+
+
+
+Pasar el decimal - 94,921875 
+a punto flotante simple precisión
+  
+PASO 1. Convertir a binario
+
+¿Cuál de estos 7 números es más grande?
+
+  A = 1011110,111011 = 94,921875
+  B = 1011110,111011 x 2^0
+  C = 101111,0111011 x 2^1
+  D = 1011110111,011 x 2^(-3)
+  E = 101,1110111011 x 2^4
+  F = 0,001011110111011 x 2^9
+  G = 1,011110111011 x 2^6
+  
+Para punto flotante escribimos el número con un 1
+como parte entera. Nos quedamos con G
+  
+PASO 2. Escribir el número con 1 en la parte entera:
+	1,011110111011 x 2^6
+  Ese 1 de la parte entera no se representa porque todos sabemos que va y no 
+  queremos gastar un bit de presición de la mantisa para representarlo.
+  Por eso se llama bit implícito.
+  
+PASO 3. Exponente en código exceso 127
+    6 + 127 = 133 = 128 + 5
+	             10000000 + 101
+	133(base 10) = 10000101 (base 2)
+	
+	¿Por qué exponente codificado en exceso 127?
+	  01111111 = 127
+  8 bits --> 256 números --> 128 arrancan con 0 y 128 arrancan con 1
+  Cualquier exponente positivo el MSB es 1
+  Cualquier exponente negativo el MSB es 0
+	MSB: More Significative Bit
+	
+PASO 4. Completar la grilla [signo(1 bit) exponente (8 bits) mantisa (23 bits)]
+	s e m
+  Positivo  ---> yo le escribo un 0
+  Negativo  ---> yo le escribo un 1
+  s    e            m
+  1 10000101 01111011101100000...000 (es una palabra de 32 bits que van juntos)
+  
+Ejercicio:
+  Convertir -837,78 decimal a Punto Flotante simple presición
+  
+ PASO 1: Al número (sin signo) lo convierto a binario.
+         11010000101,1100011 x 2^0
+ PASO 2: Ajusto el exponente para quedarme con 1 como 
+         parte entera.(De la coma a la derecha es la mantisa)
+		 1,1010001011100011 x 2^9
+ PASO 3: Le sumo 127 al exponente y lo convierto a 
+		 binario.
+		 9 + 127 = 8 + 128 =  10001000
+ PASO 4: Armo la grilla Signo-Exponente_Mantisa
+		 No se representa el bit implícito (el 1 de la parte entera)  
+		 1100010001010001011100011
+		 
+			  
+ R: 1100 0100 0101 0001 0111 0001 1110 1011
+       
+________________________________________
+
+#####################
+# IEEE754 A DECIMAL #
+#####################
+    
+ Pasar de punto flotante  
+ 11000010101111011101100000...000 a decimal 
+ S   E       M 
+  1. Separamos la gilla sem
+	s = 1
+	e = 10000101= 2^0 + 2^4 + 2^7 = 1+4+128 = 133
+	m = 1,01111011101100000...000
+	 
+  2. exponente
+  1+4+128 = 133  
+  133 - 127 = 6
+  
+  3. mantisa
+  0 -1-2-3  -4
+  1,0 1  1  1  10 1  1  1 0 1   1 = 
+  2^0+ 2^(-2)+ 2^( -3)+ 2^( -4) + 2^(-5) + 2^(-7)+ 2^( -8) + 2^(-9) + 2^(-11) + 2^(-12) = 1,483154297
+  
+  4.  1,483154297 x 2 ^6 = 94,921875 
+   
+   -94,921875
+  De otro modo para los pasos 3 y 4:
+1,01111011101100000...000 x 2^6 =
+1011110,111011 = 94 +2^(-1) 2^(-2)+ 2^( -3)+ 2^(-5) + 2^(-6)
+2+4+8+16+64=94 
+
+ Ejercicio:
+Convertir a decimal el siguiente número en punto flotante simple presición:
+1 0101 0111 1011 1010 0000 0010 0010 001 
+
+R: -1,5703290447491303 x 10^(-12)
+ 
+s = 1 negativo
+e = 0101 0111 = 87 en base 10
+			 
+m =1,1011 1010 0000 0010 0010 001 
+
+E = 87 -127 = -40
+m = 1 + 2^-1 + 2^-3 + 2^-4 + 2^-5 + 2^-7 + 2^-15 + 2^-19 +2^-23
+1,726595044
+
+- 1,726595044 x 2^-40= - 1,570329045 10^-12

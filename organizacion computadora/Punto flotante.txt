@@ -1,0 +1,19 @@
+Punto flotante
+
+tenemos el numero -15,25 que esta en decimal para pasar a PF SP
+
+-15,25  1111,01x10°0          0,25x2=0,5  0,5x2=1
+Vamos a normalizar el numero
+  1,11101x10°3  tengo que sumarle el exceso 127  127+3=130   10000010
+
+ S   EXP         MANTISA 
+ 1 10000010  11101000000...0000
+
+C824F410 que esta en PFSP pasarlo a decimal
+
+1 10010000 01001001111010000010000    es negativo
+
+el exponente vale 144 se le resta el exceso 127 y queda 144-127= 17
+
+1,01001001111010000010000 x 10°17 corremos la coma 17 números y queda
+-101001001111010000,010000 x 10°0 y lo pasamos a decimal

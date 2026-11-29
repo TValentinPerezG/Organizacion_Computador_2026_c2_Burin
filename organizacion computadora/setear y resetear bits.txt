@@ -1,0 +1,57 @@
+FORZAR 0 O 1 EN UN BIT
+
+Leer un dato R1<--M[AA]
+x x x x x x x x
+7 6 5 4 3 2 1 0 <-- nombres de los bits 
+x x x x Y x x x <-- Bit 3
+x x Y x x x x x <-- Bit 5
+
+
+ Bit 3 en 1:
+ a) Máscara:
+ x x x x Y x x x    
+ 0 0 0 0 1 0 0 0  <-- R2
+ 08 en R2
+ b) operación: OR
+ 
+ R3 = R2 OR R1   Bit 3 en 1
+ 
+ Para poner un 1 en un bit la máscara tiene un sólo 1 en ese bit y 
+ la operación es OR.
+ 
+ Bit 5 en 0:
+ a) Máscara:
+x x Y x x x x x <-- Bit 5
+1 1 0 1 1 1 1 1 <-- R4  Máscara
+DF
+ b) Operación: AND
+ 
+ R5 = R4 AND R1  Bit 5 en 0
+ 
+ Para poner un 0 en un bit la máscara tiene un sólo 0 en ese bit y 
+ la operación es AND.
+ 
+EJEMPLO:
+Leer el dato que está en la dirección AA.
+Forzarle a ese dato el bit 3 en 1 y el bit 5 en 0 y guardarlo en BB
+
+20 11AA  R1<--M[AA]
+24 2208  R2 = 00001000 máscara para forzar 1 en bit 3
+26 24DF  R4 = 11011111 máscara para forzar 0 en bit 5
+28 7312  R3 = R1 OR R2 Bit 3 forzado a 1
+2A 8534  R5 = R3 AND R4 Bit 5 forzado a 0
+2C 35BB  M[BB] <-- R5
+2E C000
+ 
+ 
+ 
+
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,24 @@
+2. Representación IEEE 754  
+a) Representar en IEEE754 simple precisión (32 bits) el decimal A = -27,125 
+b) Convertir a decimal el siguiente número IEEE754: 52C90000h ^      
+a)
+-27,125  lo pasamos a binario y queda  11011,001x10^0        0,125x2 =0,25 0,25x2=0,5  0,5x2=1
+Se normaliza el numero y queda 1,1011001x10^4   calculamos el exceso 127 y queda 127+4=131 lo pasamos a binario y nos queda
+signo 1
+exponente 10000011
+mantisa 10110010..00
+
+S    EXP         MANTISA
+1 10000011 10110010000000000000000
+
+b) 52C90000h  lo pasamos a binario y queda 01010010110010010000000000000000
+          
+S    EXP         MANTISA
+0 10100101 10010010000000000000000 esta en PF SP lo pasamos a decimal
+
+Signo 0 es positivo
+Exponente 10100101   en decimal 165 le restamos el exceso 127  165-127= 38
+Mantisa 10010010000000000000000
+
++ 1,10100101x10^100110  1,64453125 x2^38
+

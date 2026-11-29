@@ -1,0 +1,34 @@
+40. ¿Cuál es el resultado de realizar un desplazamiento circular a la derecha de tres bits en las siguientes cadenas de bits?:
+a. 01101010    b. 00001111    c. 01111111
+   6A            0F          7F
+  
+
+AROX  
+A101   CORRE A LA DERECHA 1 BIT DEL REGISTRO 1 Y EL BIT
+MESOS SIGNIFICATIVO LO UBICA EN EL BIT MÁS SIGNIFICATIVO
+
+R1 = 01101010 6A --> A101 --> 00110101 35   
+R2 = 00001111 0F --> A201 --> 10000111 87
+R3 = 01111111 7F --> A301 --> 10111111 BF 
+20 216A
+22 220F
+24 237F
+26 A101
+28 A201
+2A A301
+2C C000
+
+216A220F237FA101A201A301C000
+https://joeledstrom.github.io/brookshear-emu/#216A220F237FA101A201A301C0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FE
+
+41. ¿Cuál es el resultado, en hexadecimal, de realizar un desplazamiento
+circular a la izquierda de un bit en las siguientes cadenas de bits
+representadas en hexadecimal?
+a. AB b. 5C c. B7 d. 35
+a.   10101011 --> 01010111 --> 57 
+
+
+42. Un desplazamiento circular hacia la derecha de tres bits en una cadena de ocho bits es equivalente a un desplazamiento circular a la izquierda de cuántos bits?
+
+ 10101010 --> derecha 3 bits   --> 01010101 
+ 10101010 --> izquierda 5 bits --> 01010101 

@@ -1,0 +1,13 @@
+49) En las celdas 15 y 25 se encuentran almacenados dos numero x e y. Efectuar X.Y almacenado el resultado en la celda 30
+
+00 1015 Guardo X en R0         Suponemos que vale 3
+02 2100 Inicializo el R1 en 0
+04 2400 Inicializo el R4 en 0
+06 2201 Guardo incremento en R2
+08 1325 Guardo Y rn R3         Suponemos que vale 2
+0A 5112 R1+R2 -> R1   R1= 3
+0C 5434 R3+R4 -> R4   R4= 6
+0E B112   Si R1 == R0 salta a 0E
+10 B00A Si no, vuelve a 0A 
+12 3430 Guarda R4 en celda 30
+14 C000

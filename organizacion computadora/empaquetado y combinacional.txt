@@ -1,0 +1,66 @@
+----------------------------------------
+
+*> BCD Empaquetado
+
+El número 12745E es un número empaquetado de 3 bytes. 
+
+	a. ¿Cuál es su valor en base 10?
+	b. ¿Cuál es su valor en base 7?
+
+a. 
+CAFE -> Positivo
+BD   -> Negativo
+El número en base 10 es +12745.
+
+b.
+7 * 1 -> 7
+7 * 2 -> 14
+7 * 3 -> 21
+7 * 4 -> 28
+7 * 5 -> 35
+7 * 6 -> 42
+7 * 7 -> 49
+7 * 8 -> 56
+7 * 9 -> 63
+
+12745 | 7
+   5/  1820 -> 1820 | 7
+                 0/   260 -> 260 | 7
+                              1/   37 -> 37 | 7
+                                         2/   5
++52105 (base 7)
+
+----------------------------------------
+
+*> Circuito combinacional
+
+Diseñar un circuito con 4 entradas (A, B, C, D).
+La salida es 1 si el número es divisible por 3 o por 5.
+
+	a. Tabla de verdad.
+	b. Expresión lógica de salida.
+	c. Implementar con compuertas lógicas básicas.
+
+a.
+| A B C D | R |
+| 0 0 0 0 | 0 |    
+| 0 0 0 1 | 0 |    
+| 0 0 1 0 | 0 |    
+| 0 0 1 1 | 1 | <- ¬A¬BCD
+| 0 1 0 0 | 0 |    
+| 0 1 0 1 | 1 | <- ¬AB¬CD
+| 0 1 1 0 | 1 | <- ¬ABC¬D
+| 0 1 1 1 | 0 |    
+| 1 0 0 0 | 0 |    
+| 1 0 0 1 | 1 | <- A¬B¬CD
+| 1 0 1 0 | 1 | <- A¬BC¬D
+| 1 0 1 1 | 0 |    
+| 1 1 0 0 | 1 | <- AB¬C¬D
+| 1 1 0 1 | 0 |    
+| 1 1 1 0 | 0 |    
+| 1 1 1 1 | 1 | <- ABCD
+
+b.
+F(A,B,C,D) = ¬A¬BCD + ¬AB¬CD + ¬ABC¬D + A¬B¬CD + A¬BC¬D + AB¬C¬D + ABCD
+
+----------------------------------------

@@ -1,0 +1,19 @@
+
+BRXY se fija si el registro R es igual al registro 0.
+En ese caso, si es igual, la siguiente instrucción está en la
+dirección XY.
+Si no es igual la siguente instrucción es la que sigue.
+
+Sumar los registros R1 y R2. Si el resultado es 5 guardarlo en la dirección A0.
+Si el resultado no es 5 guardarlo en la dirección B0.
+
+20	2103	R1<--3
+22	2202	R2<--2
+24	5312	R3<-- R1+R2
+26  2005	R0<--5  Guardar en R0 el 5 para poder usar la instrucción B
+28  B32E    Preguntar si R3==r0==5, en caso afirmativo (saltar a 2E). Si no en B0
+2A	33B0	R3-->[B0] guardar R3 en la dirección B0
+2C  B030	saltar a salir
+2E  33A0    R3-->[A0] guardar R3 en la dirección A0
+30  C000    Salir
+
